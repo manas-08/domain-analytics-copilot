@@ -39,7 +39,7 @@ def intent_errors(sql: str, question: str, *, dialect: str = "sqlite") -> tuple[
         return ()
     errors: list[str] = []
     errors.extend(_zero_open_errors(expression, question))
-    errors.extend(_single_highest_cpu_errors(expression, question))
+    errors.extend(_single_highest_metric_errors(expression, question))
     errors.extend(_count_question_errors(expression, question))
     errors.extend(_list_question_count_errors(expression, question))
     return tuple(_unique(errors))
@@ -98,14 +98,30 @@ def _zero_open_errors(expression: exp.Select, question: str) -> list[str]:
     ]
 
 
-def _single_highest_cpu_errors(expression: exp.Select, question: str) -> list[str]:
-    if not _asks_single_highest_cpu(question):
+def _single_highest_metric_errors(expression: exp.Select, question: str) -> list[str]:
+    kind = _single_highest_metric_kind(question)
+    if kind is None:
         return []
-    if _has_max_cpu_and_limit_one(expression):
+    if kind == "cpu":
+        if (
+            _mentions_table(expression, "servers")
+            and _mentions_table(expression, "resource_metrics")
+            and _has_max_metric_and_limit_one(expression, "cpu")
+        ):
+            return []
+        return [
+            "Single highest-CPU questions need MAX(cpu_percent), JOIN Servers, "
+            "GROUP BY hostname, ORDER BY that maximum, and LIMIT 1."
+        ]
+    if (
+        _mentions_table(expression, "servers")
+        and _mentions_table(expression, "disk_metrics")
+        and _has_max_metric_and_limit_one(expression, "disk")
+    ):
         return []
     return [
-        "Single highest-CPU questions need MAX(cpu_percent), GROUP BY hostname, "
-        "ORDER BY that maximum, and LIMIT 1."
+        "Single highest-disk questions need MAX(disk_percent), JOIN Servers, "
+        "GROUP BY hostname, ORDER BY that maximum, and LIMIT 1."
     ]
 
 
@@ -152,26 +168,66 @@ def _asks_zero_open_hostnames(question: str) -> bool:
     )
 
 
-def _asks_single_highest_cpu(question: str) -> bool:
+def _single_highest_metric_kind(question: str) -> str | None:
     lowered = question.lower()
-    if "cpu" not in lowered:
-        return False
     if not (
         re.search(r"\bhighest\b", lowered)
         or re.search(r"\bmaximum\b", lowered)
         or re.search(r"\bmax\b", lowered)
     ):
-        return False
+        return None
     if re.search(r"\beach\b", lowered) or re.search(r"\bper\b", lowered):
-        return False
+        return None
     if re.search(r"\bgrouped by\b", lowered) or re.search(r"\bby environment\b", lowered):
-        return False
-    return bool(
+        return None
+    if not (
         re.search(r"\bsingle\b", lowered)
         or re.search(r"\bone\b", lowered)
         or re.search(r"\bthe hostname\b", lowered)
         or re.search(r"\bwhich one\b", lowered)
+    ):
+        return None
+    if "disk" in lowered:
+        return "disk"
+    if "cpu" in lowered:
+        return "cpu"
+    return None
+
+
+def _asks_single_highest_cpu(question: str) -> bool:
+    return _single_highest_metric_kind(question) == "cpu"
+
+
+def _mentions_table(expression: exp.Expression, name: str) -> bool:
+    key = name.lower()
+    return any(
+        table.name and table.name.lower() == key
+        for table in expression.find_all(exp.Table)
     )
+
+
+def _has_max_metric_and_limit_one(expression: exp.Select, metric: str) -> bool:
+    key = metric.lower()
+    has_max = False
+    for item in expression.expressions:
+        node = item.this if isinstance(item, exp.Alias) else item
+        if not isinstance(node, exp.Max):
+            continue
+        target = node.this
+        if isinstance(target, exp.Column) and key in target.name.lower():
+            has_max = True
+            break
+    if not has_max:
+        return False
+    limit = expression.args.get("limit")
+    if limit is None:
+        return False
+    literal = limit.expression if isinstance(limit, exp.Limit) else limit
+    return isinstance(literal, exp.Literal) and str(literal.this) == "1"
+
+
+def _has_max_cpu_and_limit_one(expression: exp.Select) -> bool:
+    return _has_max_metric_and_limit_one(expression, "cpu")
 
 
 def _asks_how_many(lowered: str) -> bool:
@@ -261,25 +317,6 @@ def _open_status_in_where(expression: exp.Select) -> bool:
     if where is None:
         return False
     return _has_status_literal(where, "open")
-
-
-def _has_max_cpu_and_limit_one(expression: exp.Select) -> bool:
-    has_max_cpu = False
-    for item in expression.expressions:
-        node = item.this if isinstance(item, exp.Alias) else item
-        if not isinstance(node, exp.Max):
-            continue
-        target = node.this
-        if isinstance(target, exp.Column) and "cpu" in target.name.lower():
-            has_max_cpu = True
-            break
-    if not has_max_cpu:
-        return False
-    limit = expression.args.get("limit")
-    if limit is None:
-        return False
-    literal = limit.expression if isinstance(limit, exp.Limit) else limit
-    return isinstance(literal, exp.Literal) and str(literal.this) == "1"
 
 
 def _has_count_projection(expression: exp.Select) -> bool:

@@ -162,6 +162,18 @@ def test_rewrites_raw_top_cpu_row_to_max_limit_one():
     assert "hostname" in cleaned.lower()
 
 
+def test_rewrites_broken_top_disk_without_servers_join():
+    cleaned = apply_generation_rules(
+        "SELECT hostname FROM Disk_Metrics GROUP BY hostname "
+        "ORDER BY SUM(disk_percent) DESC LIMIT 1",
+        "Return the single hostname with the highest disk_percent.",
+    )
+    assert "MAX(d.disk_percent)" in cleaned
+    assert "JOIN Disk_Metrics" in cleaned or "JOIN Disk_Metrics".lower() in cleaned.lower()
+    assert "Servers" in cleaned
+    assert "LIMIT 1" in cleaned.upper()
+
+
 def test_keeps_per_host_highest_cpu_without_single_limit_rewrite():
     sql = (
         "SELECT s.hostname, MAX(r.cpu_percent) AS max_cpu_percent "

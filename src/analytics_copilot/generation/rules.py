@@ -68,7 +68,7 @@ def apply_generation_rules(
     cleaned = _narrow_resolved_incident_projection(cleaned, dialect=dialect)
     cleaned = _rewrite_incident_count_to_rows(cleaned, question, dialect=dialect)
     cleaned = _rewrite_zero_open_hostnames(cleaned, question, dialect=dialect)
-    cleaned = _rewrite_single_highest_cpu(cleaned, question, dialect=dialect)
+    cleaned = _rewrite_single_highest_metric(cleaned, question, dialect=dialect)
     return cleaned.strip()
 
 
@@ -397,13 +397,14 @@ def _has_status_literal(expression: exp.Expression, status: str) -> bool:
     return False
 
 
-def _rewrite_single_highest_cpu(sql: str, question: str, *, dialect: str) -> str:
-    """Force MAX(cpu_percent) + LIMIT 1 for single-hostname highest-CPU asks.
+def _rewrite_single_highest_metric(sql: str, question: str, *, dialect: str) -> str:
+    """Force MAX(metric) + Servers join + LIMIT 1 for single-host top asks.
 
-    Ordering raw ``cpu_percent`` rows and taking LIMIT 1 can pick a host that
-    is not the global maximum after aggregation.
+    Covers CPU (Resource_Metrics) and disk (Disk_Metrics). Raw ORDER BY / SUM
+    without a host join often invents a hostname column or picks the wrong host.
     """
-    if not _asks_single_highest_cpu(question):
+    kind = _single_highest_metric_kind(question)
+    if kind is None:
         return sql
     try:
         expression = sqlglot.parse_one(sql, read=dialect)
@@ -411,58 +412,81 @@ def _rewrite_single_highest_cpu(sql: str, question: str, *, dialect: str) -> str
         return sql
     if not isinstance(expression, exp.Select):
         return sql
-    if not _mentions_table(expression, "servers"):
-        return sql
-    if not _mentions_table(expression, "resource_metrics"):
-        return sql
-    if _has_max_cpu_and_limit_one(expression):
+    if kind == "cpu":
+        if (
+            _mentions_table(expression, "servers")
+            and _mentions_table(expression, "resource_metrics")
+            and _has_max_metric_and_limit_one(expression, "cpu")
+        ):
+            return sql
+        return (
+            "SELECT s.hostname, MAX(r.cpu_percent) AS max_cpu_percent "
+            "FROM Servers s JOIN Resource_Metrics r ON s.server_id = r.server_id "
+            "GROUP BY s.hostname ORDER BY max_cpu_percent DESC LIMIT 1"
+        )
+    if (
+        _mentions_table(expression, "servers")
+        and _mentions_table(expression, "disk_metrics")
+        and _has_max_metric_and_limit_one(expression, "disk")
+    ):
         return sql
     return (
-        "SELECT s.hostname, MAX(r.cpu_percent) AS max_cpu_percent "
-        "FROM Servers s JOIN Resource_Metrics r ON s.server_id = r.server_id "
-        "GROUP BY s.hostname ORDER BY max_cpu_percent DESC LIMIT 1"
+        "SELECT s.hostname, MAX(d.disk_percent) AS max_disk_percent "
+        "FROM Servers s JOIN Disk_Metrics d ON s.server_id = d.server_id "
+        "GROUP BY s.hostname ORDER BY max_disk_percent DESC LIMIT 1"
     )
 
 
-def _asks_single_highest_cpu(question: str) -> bool:
+def _single_highest_metric_kind(question: str) -> str | None:
     lowered = question.lower()
-    if "cpu" not in lowered:
-        return False
     if not (
         re.search(r"\bhighest\b", lowered)
         or re.search(r"\bmaximum\b", lowered)
         or re.search(r"\bmax\b", lowered)
     ):
-        return False
+        return None
     # Per-environment / each-host questions stay on the model's SQL.
     if re.search(r"\beach\b", lowered) or re.search(r"\bper\b", lowered):
-        return False
+        return None
     if re.search(r"\bgrouped by\b", lowered) or re.search(r"\bby environment\b", lowered):
-        return False
-    return bool(
+        return None
+    if not (
         re.search(r"\bsingle\b", lowered)
         or re.search(r"\bone\b", lowered)
         or re.search(r"\bthe hostname\b", lowered)
         or re.search(r"\bwhich one\b", lowered)
-    )
+    ):
+        return None
+    if "disk" in lowered:
+        return "disk"
+    if "cpu" in lowered:
+        return "cpu"
+    return None
 
 
-def _has_max_cpu_and_limit_one(expression: exp.Select) -> bool:
-    has_max_cpu = False
+def _asks_single_highest_cpu(question: str) -> bool:
+    return _single_highest_metric_kind(question) == "cpu"
+
+
+def _has_max_metric_and_limit_one(expression: exp.Select, metric: str) -> bool:
+    key = metric.lower()
+    has_max = False
     for item in expression.expressions:
         node = item.this if isinstance(item, exp.Alias) else item
         if not isinstance(node, exp.Max):
             continue
         target = node.this
-        if isinstance(target, exp.Column) and "cpu" in target.name.lower():
-            has_max_cpu = True
+        if isinstance(target, exp.Column) and key in target.name.lower():
+            has_max = True
             break
-    if not has_max_cpu:
+    if not has_max:
         return False
     limit = expression.args.get("limit")
     if limit is None:
         return False
     literal = limit.expression if isinstance(limit, exp.Limit) else limit
-    if isinstance(literal, exp.Literal) and str(literal.this) == "1":
-        return True
-    return False
+    return isinstance(literal, exp.Literal) and str(literal.this) == "1"
+
+
+def _has_max_cpu_and_limit_one(expression: exp.Select) -> bool:
+    return _has_max_metric_and_limit_one(expression, "cpu")

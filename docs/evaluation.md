@@ -333,6 +333,22 @@ Re-applying rules to the few-shot prediction file (no model reload) via
 `generation/intent.py` rejects the same shapes if they survive rules, so a
 repair attempt can run.
 
+## Ops schema transfer (`infrastructure_ops_v2`)
+
+Same served adapter (`contrast-v2`) + rules + few-shot from `data/ops_examples.jsonl`,
+no ops LoRA. Locked set: `data/ops_locked_v1.jsonl` (8 questions) on
+`sqlite:///data/ops_eval.db`.
+
+| Path | Exact match | Execution | Report |
+| --- | --- | --- | --- |
+| contrast-v2 + ops few-shot (raw) | 0.375 | **0.875** (7/8) | `reports/lora_1_5b_contrast_v2_ops_locked_v1.json` |
+| Same + top-disk rule rewrite | 0.5 | **1.0** (8/8) | `reports/lora_1_5b_contrast_v2_ops_locked_v1_rules_disk.json` |
+
+Retrieval stayed 1.0. The raw miss was “single hostname with highest disk_percent”
+(`hostname` invented on `Disk_Metrics`). The shared top-metric rule now rewrites
+CPU and disk single-host asks. This is in-domain transfer, not Spider; n=8 is a
+small probe.
+
 ## DeepSeek-Coder-1.3B comparison
 
 `deepseek-ai/deepseek-coder-1.3b-instruct` was scored as a **base model only** (no LoRA) on the same two held-out sets, with the same prompt helper and the same post-generation rules path used for the served Qwen stack. Weights were loaded in float16 with a 3 GiB CPU cap and disk offload so the run fit on the 16 GB machine (float32 OOM’d during generation). No DeepSeek adapter was trained.

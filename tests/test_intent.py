@@ -35,6 +35,16 @@ def test_flags_raw_top_cpu_without_max():
     assert any("MAX(cpu_percent)" in error for error in errors)
 
 
+def test_flags_broken_top_disk_without_join():
+    errors = intent_errors(
+        "SELECT hostname FROM Disk_Metrics GROUP BY hostname "
+        "ORDER BY SUM(disk_percent) DESC LIMIT 1",
+        "Return the single hostname with the highest disk_percent.",
+    )
+    assert errors
+    assert any("disk" in error.lower() for error in errors)
+
+
 def test_accepts_max_cpu_limit_one():
     errors = intent_errors(
         "SELECT s.hostname, MAX(r.cpu_percent) AS max_cpu_percent "

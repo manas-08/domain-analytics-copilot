@@ -17,6 +17,7 @@ from pathlib import Path
 
 from analytics_copilot.config import dialect_name
 from analytics_copilot.domain.seed import ensure_sample_database, sqlite_file_path
+from analytics_copilot.domain.seed_ops import write_ops_database
 from analytics_copilot.generation.fewshot import FewShotStore
 from analytics_copilot.generation.hf import HuggingFaceSqlGenerator
 from analytics_copilot.generation.prompt import SqlGenerator
@@ -35,7 +36,7 @@ def predict_questions(
     sample_value_limit: int = 8,
     few_shot_store: FewShotStore | None = None,
     few_shot_limit: int = 3,
-    schema_id: str | None = "infrastructure_monitoring",
+    schema_id: str | None = None,
 ) -> list[dict]:
     """Ask ``generator`` for one SQL statement per record.
 
@@ -99,6 +100,12 @@ def main() -> None:
     parser.add_argument("--examples", default="data/infrastructure_examples.jsonl")
     parser.add_argument("--split", default="test")
     parser.add_argument("--database-url", default="sqlite:///data/eval.db")
+    parser.add_argument(
+        "--seed",
+        choices=("infrastructure", "ops"),
+        default="infrastructure",
+        help="Which sample schema to materialize before generation.",
+    )
     parser.add_argument("--now", default="2026-10-30T12:00:00")
     parser.add_argument("--model", default="Qwen/Qwen2.5-Coder-0.5B-Instruct")
     parser.add_argument("--adapter", default=None)
@@ -117,13 +124,21 @@ def main() -> None:
         help="JSONL pool for few-shot prompts. Locked/test splits are excluded.",
     )
     parser.add_argument("--few-shot-limit", type=int, default=3)
+    parser.add_argument(
+        "--schema-id",
+        default=None,
+        help="Prefer few-shot examples with this schema_id. Default: per-record.",
+    )
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     clock = datetime.fromisoformat(args.now)
     path = sqlite_file_path(args.database_url)
     if path is not None and path.exists():
         path.unlink()
-    ensure_sample_database(args.database_url, now=clock)
+    if args.seed == "ops":
+        write_ops_database(args.database_url, now=clock)
+    else:
+        ensure_sample_database(args.database_url, now=clock)
     records = [
         json.loads(line)
         for line in Path(args.examples).read_text(encoding="utf-8").splitlines()
@@ -154,6 +169,7 @@ def main() -> None:
         sample_value_limit=args.sample_value_limit,
         few_shot_store=few_shot_store,
         few_shot_limit=args.few_shot_limit,
+        schema_id=args.schema_id,
     )
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
