@@ -1,0 +1,12 @@
+{
+  "database_url_backend": "postgresql",
+  "seed_clock": "2026-10-30T12:00:00",
+  "tables": ["Servers", "Health_Checks", "Incidents", "Resource_Metrics"],
+  "unquoted_select_accepted_by_validator": true,
+  "unquoted_select_error": null,
+  "unquoted_select_rows": [["server-A", 4], ["server-C", 1]],
+  "quoted_select_accepted_by_validator": true,
+  "quoted_select_rows": [["server-A", 4], ["server-C", 1]],
+  "write_rejected": true,
+  "write_error": "cannot execute DELETE in a read-only transaction"
+}

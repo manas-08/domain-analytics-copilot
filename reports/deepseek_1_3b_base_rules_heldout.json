@@ -1,0 +1,371 @@
+{
+  "examples": 18,
+  "syntax_validity": 1.0,
+  "schema_correctness": 1.0,
+  "exact_match_accuracy": 0.0,
+  "execution_accuracy": 0.2222222222222222,
+  "execution_success_rate": 0.5555555555555556,
+  "retrieval_accuracy": 0.9444444444444444,
+  "executed_examples": 18,
+  "retrieval_examples": 18,
+  "mean_inference_latency_ms": 93788.70555555556,
+  "examples_detail": [
+    {
+      "question": "Which hostnames belong to the Staging environment?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "How many failed health checks did Staging servers have this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which servers recorded a CPU percent of at least 80 this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "What is the average CPU percent in each environment?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which servers have never had a failed health check?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "For every hostname, how many health checks failed during this month, counting a server that had none as zero?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers",
+        "Incidents",
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which high severity incidents were opened this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "missing_tables": [
+        "Servers"
+      ]
+    },
+    {
+      "question": "What environment is each Medium severity incident in?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which incidents are Resolved?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Incidents"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which servers have no open incident?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Incidents"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "What is the lowest memory percent recorded this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "What memory percent was recorded for Staging servers?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "What CPU percent did each Development server record this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers",
+        "Health_Checks",
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "How many healthy health checks does each environment have?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "How many open incidents are there for each severity?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Incidents"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "List the severity and hostname of incidents opened this month.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Incidents"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which production servers had a CPU percent below 60 this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which servers had both a failed health check and an open incident opened this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents",
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks",
+        "Incidents"
+      ],
+      "missing_tables": []
+    }
+  ]
+}

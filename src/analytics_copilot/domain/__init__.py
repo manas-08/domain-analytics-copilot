@@ -1,0 +1,1 @@
+"""Sample infrastructure-monitoring database."""

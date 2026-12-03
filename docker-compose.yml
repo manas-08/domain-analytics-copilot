@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///data/infrastructure.db
+      LOAD_MODEL: "false"
+      MODEL_NAME: Qwen/Qwen2.5-Coder-1.5B-Instruct
+      ADAPTER_PATH: /app/adapters/qwen2.5-coder-1.5b-lora-contrast-v2
+    volumes:
+      - copilot-data:/app/data
+      - ./adapters:/app/adapters:ro
+
+volumes:
+  copilot-data:

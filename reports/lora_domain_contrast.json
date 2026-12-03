@@ -1,0 +1,48 @@
+{
+  "examples": 4,
+  "syntax_validity": 1.0,
+  "schema_correctness": 1.0,
+  "exact_match_accuracy": 0.5,
+  "execution_accuracy": 0.75,
+  "execution_success_rate": 1.0,
+  "executed_examples": 4,
+  "mean_inference_latency_ms": 11541.425,
+  "examples_detail": [
+    {
+      "question": "Which servers have at least one open incident?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the slowest healthy check in each environment?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many failed health checks did each production server have this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Which servers had memory percent above 50 this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    }
+  ]
+}

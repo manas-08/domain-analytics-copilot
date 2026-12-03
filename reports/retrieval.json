@@ -1,0 +1,60 @@
+{
+  "limit": 2,
+  "questions": 4,
+  "hits": 4,
+  "retrieval_accuracy": 1.0,
+  "examples": [
+    {
+      "question": "Which servers have at least one open incident?",
+      "gold_tables": [
+        "Servers",
+        "Incidents"
+      ],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "covered": true,
+      "missing_tables": []
+    },
+    {
+      "question": "What is the slowest healthy check in each environment?",
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "covered": true,
+      "missing_tables": []
+    },
+    {
+      "question": "How many failed health checks did each production server have this month?",
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "covered": true,
+      "missing_tables": []
+    },
+    {
+      "question": "Which servers had memory percent above 50 this month?",
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "retrieved_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "covered": true,
+      "missing_tables": []
+    }
+  ]
+}

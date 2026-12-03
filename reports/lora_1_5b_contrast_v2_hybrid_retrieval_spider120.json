@@ -1,0 +1,1321 @@
+{
+  "examples": 120,
+  "syntax_validity": 1.0,
+  "schema_correctness": 0.8083333333333333,
+  "exact_match_accuracy": 0.05,
+  "execution_accuracy": 0.5959595959595959,
+  "execution_accuracy_ci95": {
+    "low": 0.4974671538075806,
+    "high": 0.6872829862135781
+  },
+  "execution_success_rate": 0.7916666666666666,
+  "retrieval_accuracy": null,
+  "executed_examples": 99,
+  "retrieval_examples": 0,
+  "schemas": 40,
+  "per_schema_execution_accuracy": {
+    "spider:activity_1": 0.0,
+    "spider:assets_maintenance": 0.6666666666666666,
+    "spider:bike_1": 0.5,
+    "spider:body_builder": 0.6666666666666666,
+    "spider:book_2": 1.0,
+    "spider:browser_web": 0.3333333333333333,
+    "spider:car_1": 0.3333333333333333,
+    "spider:county_public_safety": 0.5,
+    "spider:cre_Doc_Control_Systems": 0.5,
+    "spider:customer_complaints": 1.0,
+    "spider:customer_deliveries": 1.0,
+    "spider:customers_and_invoices": 1.0,
+    "spider:department_management": 0.6666666666666666,
+    "spider:dorm_1": 0.3333333333333333,
+    "spider:entrepreneur": 1.0,
+    "spider:flight_company": 0.6666666666666666,
+    "spider:formula_1": 0.6666666666666666,
+    "spider:hr_1": 0.0,
+    "spider:inn_1": 1.0,
+    "spider:local_govt_and_lot": 0.6666666666666666,
+    "spider:local_govt_mdm": 0.3333333333333333,
+    "spider:movie_1": null,
+    "spider:music_2": null,
+    "spider:music_4": 0.0,
+    "spider:network_1": 0.3333333333333333,
+    "spider:network_2": 0.6666666666666666,
+    "spider:news_report": 0.6666666666666666,
+    "spider:orchestra": 0.5,
+    "spider:party_host": 0.6666666666666666,
+    "spider:railway": 1.0,
+    "spider:ship_mission": 1.0,
+    "spider:shop_membership": 0.3333333333333333,
+    "spider:sports_competition": 0.0,
+    "spider:store_1": 1.0,
+    "spider:store_product": 0.6666666666666666,
+    "spider:student_1": 1.0,
+    "spider:student_assessment": 0.3333333333333333,
+    "spider:tracking_orders": 1.0,
+    "spider:university_basketball": 0.6666666666666666,
+    "spider:wine_1": 0.0
+  },
+  "examples_detail": [
+    {
+      "question": "What is the tax source system code related to the benefits and overpayments? List the code and the benifit id, order by benifit id.",
+      "schema_id": "spider:local_govt_mdm",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Benefits_Overpayments.benefit_id'."
+      ]
+    },
+    {
+      "question": "What is the cmi cross reference id that is related to at least one council tax entry? List the cross reference id and source system code.",
+      "schema_id": "spider:local_govt_mdm",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many business rates are related to each cmi cross reference? List cross reference id, master customer id and the n",
+      "schema_id": "spider:local_govt_mdm",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'master_customer_id'."
+      ]
+    },
+    {
+      "question": "Find the number of customers in total.",
+      "schema_id": "spider:customer_deliveries",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many different payment methods are there?",
+      "schema_id": "spider:customer_deliveries",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the names, phone numbers, and emails of all customers sorted by their dates of becoming customers.",
+      "schema_id": "spider:customer_deliveries",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show codes and fates of missions, and names of ships involved.",
+      "schema_id": "spider:ship_mission",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of the ships that are not from the United States?",
+      "schema_id": "spider:ship_mission",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the different fates of the mission that involved ships from the United States?",
+      "schema_id": "spider:ship_mission",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the different cities that have more than 100 memberships?",
+      "schema_id": "spider:shop_membership",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show the membership level with most number of members.",
+      "schema_id": "spider:shop_membership",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names for the 3 branches that have the most memberships?",
+      "schema_id": "spider:shop_membership",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the minimum snatch score?",
+      "schema_id": "spider:body_builder",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the weight of the body builders who have snatch score higher than 140 or have the height greater than 200.",
+      "schema_id": "spider:body_builder",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the average total score of body builders with height bigger than 200?",
+      "schema_id": "spider:body_builder",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Height'."
+      ]
+    },
+    {
+      "question": "Show the number of high schoolers for each grade.",
+      "schema_id": "spider:network_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the grade of each high schooler?",
+      "schema_id": "spider:network_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show name of all students who have some friends and also are liked by someone else.",
+      "schema_id": "spider:network_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the ids, names and market shares of all browsers.",
+      "schema_id": "spider:browser_web",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show the accelerator names and supporting operating systems that are not compatible with the browser named 'Opera'.",
+      "schema_id": "spider:browser_web",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown table 'web_client_accelerator_os'.",
+        "Unknown column 'web_client_accelerator.browser_id'."
+      ]
+    },
+    {
+      "question": "List the names of the browser that are compatible with both 'CACHEbox' and 'Fasterfox'.",
+      "schema_id": "spider:browser_web",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return the names of entrepreneurs do no not have the investor Rachel Elnaugh.",
+      "schema_id": "spider:entrepreneur",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the investors that have invested in at least two entrepreneurs?",
+      "schema_id": "spider:entrepreneur",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the investors of entrepreneurs and the corresponding number of entrepreneurs invested by each investor?",
+      "schema_id": "spider:entrepreneur",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the ids for transactions that have an amount greater than the average amount of a transaction?",
+      "schema_id": "spider:customers_and_invoices",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many customers don't have an account?",
+      "schema_id": "spider:customers_and_invoices",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many invoices do we have?",
+      "schema_id": "spider:customers_and_invoices",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the wheels and locations of the railways.",
+      "schema_id": "spider:railway",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show the countries that have both managers of age above 50 and managers of age below 46.",
+      "schema_id": "spider:railway",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show different locations of railways along with the corresponding number of railways at each location.",
+      "schema_id": "spider:railway",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Find the total population of the districts where the area is bigger than the average city area.",
+      "schema_id": "spider:store_product",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'district.Area_size'.",
+        "Unknown column 'Area_size'."
+      ]
+    },
+    {
+      "question": "For each type of store, how many of them are there?",
+      "schema_id": "spider:store_product",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the total population for all the districts that have an area larger tahn the average city area?",
+      "schema_id": "spider:store_product",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "A list of the top 10 countries by average invoice size. List country name and average invoice size.",
+      "schema_id": "spider:store_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of all tracks that are on the Movies playlist but not in the music playlist?",
+      "schema_id": "spider:store_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of all tracks that belong to the Rock genre and whose media type is MPEG?",
+      "schema_id": "spider:store_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of the customers who bought product \"food\" at least once?",
+      "schema_id": "spider:tracking_orders",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Order_Items.customer_id'."
+      ]
+    },
+    {
+      "question": "List the names of customers who have once canceled the purchase of the product \"food\" (the item status is \"Cancel\").",
+      "schema_id": "spider:tracking_orders",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Order_Items.customer_id'.",
+        "Unknown column 'Order_Items.product_name'."
+      ]
+    },
+    {
+      "question": "Which order deals with the most items? Return the order id.",
+      "schema_id": "spider:tracking_orders",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many different cities have these stations?",
+      "schema_id": "spider:bike_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the start station's name and id for the one that had the most start trips in August?",
+      "schema_id": "spider:bike_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the average latitude and longitude of all starting stations for the trips?",
+      "schema_id": "spider:bike_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the average points of players from club with name \"AIB\".",
+      "schema_id": "spider:sports_competition",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the number of players who have points less than 30 for each position?",
+      "schema_id": "spider:sports_competition",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the position of players with average number of points scored by players of that position bigger than 20.",
+      "schema_id": "spider:sports_competition",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the name and the nationality of the host of the highest age?",
+      "schema_id": "spider:party_host",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Which party had the most hosts? Give me the party location.",
+      "schema_id": "spider:party_host",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many parties are there?",
+      "schema_id": "spider:party_host",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many airports haven't the pilot 'Thompson' driven an aircraft?",
+      "schema_id": "spider:flight_company",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many flights have a velocity larger than 200?",
+      "schema_id": "spider:flight_company",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the most common company type, and how many are there?",
+      "schema_id": "spider:flight_company",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Who is performing in the back stage position for the song \"Der Kapitan\"? Show the first name and last name.",
+      "schema_id": "spider:music_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What instruments did the musician with the last name \"Heilo\" play in \"Badlands\"?",
+      "schema_id": "spider:music_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the instruments are used in the song \"Le Pop\"?",
+      "schema_id": "spider:music_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the total enrollments of universities of each affiliation type?",
+      "schema_id": "spider:university_basketball",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Count the number of different affiliation types.",
+      "schema_id": "spider:university_basketball",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Count the number of schools that have had basketball matches.",
+      "schema_id": "spider:university_basketball",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the titles of the books in ascending order of issues.",
+      "schema_id": "spider:book_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show writers who have published a book with price more than 4000000.",
+      "schema_id": "spider:book_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the publisher of the publication with the highest price.",
+      "schema_id": "spider:book_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show the ids of the students who don't participate in any activity.",
+      "schema_id": "spider:activity_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Activity.stuid'."
+      ]
+    },
+    {
+      "question": "Who is the advisor of Linda Smith? Give me the first name and last name.",
+      "schema_id": "spider:activity_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": false,
+      "errors": [
+        "Unknown table 'Advisor'."
+      ]
+    },
+    {
+      "question": "Show the ids for all the students who participate in an activity and are under 20.",
+      "schema_id": "spider:activity_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown table 'Participation'."
+      ]
+    },
+    {
+      "question": "List the names of journalists in ascending order of years working.",
+      "schema_id": "spider:news_report",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show the names of journalists and the names of the events they reported in ascending order",
+      "schema_id": "spider:news_report",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the event venues and names that have the top 2 most number of people attended.",
+      "schema_id": "spider:news_report",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'event.Journalist_ID'."
+      ]
+    },
+    {
+      "question": "Which part fault requires the most number of skills to fix? List part id and name.",
+      "schema_id": "spider:assets_maintenance",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Part_Faults.part_name'.",
+        "Unknown column 'Part_Faults.skill_id'."
+      ]
+    },
+    {
+      "question": "What are all the distinct last names of all the engineers?",
+      "schema_id": "spider:assets_maintenance",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Which assets did not incur any fault log? List the asset model.",
+      "schema_id": "spider:assets_maintenance",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many employees does each role have? List role description, id and number of employees.",
+      "schema_id": "spider:cre_Doc_Control_Systems",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is draft detail of the document with id 7?",
+      "schema_id": "spider:cre_Doc_Control_Systems",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the document ids of documents with the status done and type Paper, which not shipped by the shipping agent named USPS.",
+      "schema_id": "spider:cre_Doc_Control_Systems",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'Documents_Mailed.shipping_agent_code'."
+      ]
+    },
+    {
+      "question": "What are the names of everybody who has exactly one friend?",
+      "schema_id": "spider:network_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of every person who has a friend over 40 and under 30?",
+      "schema_id": "spider:network_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What is the average age for each gender?",
+      "schema_id": "spider:network_2",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of cities, as well as the names of the counties they correspond to?",
+      "schema_id": "spider:county_public_safety",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many cities are in counties that have populations of over 20000?",
+      "schema_id": "spider:county_public_safety",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Show the police force shared by counties with location on the east and west.",
+      "schema_id": "spider:county_public_safety",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return the record companies of orchestras, sorted descending by the years in which they were founded.",
+      "schema_id": "spider:orchestra",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'YEAR_OF_FOUND'."
+      ]
+    },
+    {
+      "question": "Count the number of orchestras that have CD or DVD as their record format.",
+      "schema_id": "spider:orchestra",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many different nationalities do conductors have?",
+      "schema_id": "spider:orchestra",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the first and last names of all students who are living in a dorm with a TV Lounge?",
+      "schema_id": "spider:dorm_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'student.first_name'.",
+        "Unknown column 'student.last_name'.",
+        "Unknown column 'student.dorm_id'.",
+        "Unknown column 'dorm_amenity.dormid'."
+      ]
+    },
+    {
+      "question": "Find the total number of students living in the male dorm (with gender M).",
+      "schema_id": "spider:dorm_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the first and last names of all students who are not living in the city HKG and order the results by age?",
+      "schema_id": "spider:dorm_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the names of courses in alphabetical order?",
+      "schema_id": "spider:student_assessment",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "which course has most number of registered students?",
+      "schema_id": "spider:student_assessment",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the  ids of every student who has never attended a course?",
+      "schema_id": "spider:student_assessment",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many countries are listed?",
+      "schema_id": "spider:car_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "How many countries has more than 2 car makers ?",
+      "schema_id": "spider:car_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "no such column: Country"
+      ]
+    },
+    {
+      "question": "What is the maker of the carr produced in the earliest year and what year was it?",
+      "schema_id": "spider:car_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'car_makers.Year'.",
+        "Unknown column 'cars_data.Maker'."
+      ]
+    },
+    {
+      "question": "What are the phone numbers of all customers and all staff members?",
+      "schema_id": "spider:customer_complaints",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return complaint status codes have more than 3 corresponding complaints?",
+      "schema_id": "spider:customer_complaints",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return the last name of the staff member who handled the complaint with the earliest date raised.",
+      "schema_id": "spider:customer_complaints",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the grapes, appelations, and wines with scores above 93, sorted by Name?",
+      "schema_id": "spider:wine_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown table 'wines'.",
+        "Unknown column 'appellations.Appellation'.",
+        "Unknown column 'appellations.GrapeID'.",
+        "Unknown column 'grapes.Name'."
+      ]
+    },
+    {
+      "question": "What is the color of the grape whose wine products has the highest average price?",
+      "schema_id": "spider:wine_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of wines that are more expensive then all wines made in the year 2006?",
+      "schema_id": "spider:wine_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "no such function: YEAR"
+      ]
+    },
+    {
+      "question": "When is the last day any resident moved in?",
+      "schema_id": "spider:local_govt_and_lot",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the customer event id and the corresponding move in date and property id.",
+      "schema_id": "spider:local_govt_and_lot",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Which organizations are not a parent organization of others? List the organization id.",
+      "schema_id": "spider:local_govt_and_lot",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the number of rooms for each bed type?",
+      "schema_id": "spider:inn_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of modern rooms that have a base price lower than $160 and two beds.",
+      "schema_id": "spider:inn_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Find the number of rooms that do not have any reservation.",
+      "schema_id": "spider:inn_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of the directors who made exactly one movie excluding director NULL?",
+      "schema_id": "spider:movie_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": false,
+      "errors": [
+        "Unknown table 'Director'."
+      ]
+    },
+    {
+      "question": "What is the id of the reviewer named Daniel Lewis?",
+      "schema_id": "spider:movie_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the ids of all moviest hat have not been reviewed by Britanny Harris?",
+      "schema_id": "spider:movie_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'reviewerName'."
+      ]
+    },
+    {
+      "question": "What are the maximum fastest lap speed in races held after 2004 grouped by race name and ordered by year?",
+      "schema_id": "spider:formula_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'lapTimes.fastestLapSpeed'."
+      ]
+    },
+    {
+      "question": "What is the id and last name of the driver with the longest laptime?",
+      "schema_id": "spider:formula_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the unique names of all race held between 2014 and 2017?",
+      "schema_id": "spider:formula_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "List the name, born state and age of the heads of departments ordered by age.",
+      "schema_id": "spider:department_management",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'department.head_ID'."
+      ]
+    },
+    {
+      "question": "Which department has more than 1 head at a time? List the id, name and the number of heads.",
+      "schema_id": "spider:department_management",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "What are the names of the heads who are born outside the California state?",
+      "schema_id": "spider:department_management",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "display the full name (first and last name), and salary of those employees who working in any department located in London.",
+      "schema_id": "spider:hr_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'LOCATION_NAME'."
+      ]
+    },
+    {
+      "question": "Find the ids of the employees who does not work in those departments where some employees works whose manager id within the range 100 and 200.",
+      "schema_id": "spider:hr_1",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "errors": [
+        "Unknown column 'job_history.MANAGER_ID'."
+      ]
+    },
+    {
+      "question": "What are the job titles, and range of salaries for jobs with maximum salary between 12000 and 18000?",
+      "schema_id": "spider:hr_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Which classrooms are used by grade 4?",
+      "schema_id": "spider:student_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Find all students taught by MARROTTE KIRK. Output first and last names of students.",
+      "schema_id": "spider:student_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "For each classroom, show the classroom number and count the number of distinct grades that use the room.",
+      "schema_id": "spider:student_1",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return the result that is most frequent at music festivals.",
+      "schema_id": "spider:music_4",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return the dates of ceremony corresponding to music festivals that had the category \"Best Song\" and result \"Awarded\".",
+      "schema_id": "spider:music_4",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    },
+    {
+      "question": "Return the categories of music festivals that have the result \"Awarded\".",
+      "schema_id": "spider:music_4",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": null,
+      "execution_success": true,
+      "errors": []
+    }
+  ]
+}

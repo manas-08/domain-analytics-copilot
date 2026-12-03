@@ -1,0 +1,627 @@
+{
+  "examples": 24,
+  "syntax_validity": 1.0,
+  "schema_correctness": 0.9583333333333334,
+  "exact_match_accuracy": 0.5833333333333334,
+  "execution_accuracy": 0.875,
+  "execution_accuracy_ci95": {
+    "low": 0.6899571185214244,
+    "high": 0.9565574496068442
+  },
+  "execution_success_rate": 0.9583333333333334,
+  "retrieval_accuracy": 0.75,
+  "executed_examples": 24,
+  "retrieval_examples": 24,
+  "mean_inference_latency_ms": 35018.96666666667,
+  "database_urls": [
+    "sqlite:///data/eval_variants/default.db",
+    "sqlite:///data/eval_variants/alt_a.db",
+    "sqlite:///data/eval_variants/alt_b.db"
+  ],
+  "per_db_execution_accuracy": {
+    "sqlite:///data/eval_variants/default.db": 0.875,
+    "sqlite:///data/eval_variants/alt_a.db": 0.875,
+    "sqlite:///data/eval_variants/alt_b.db": 0.875
+  },
+  "multi_db_execution_accuracy": 0.875,
+  "multi_db_executed_examples": 24,
+  "examples_detail": [
+    {
+      "question": "Name every hostname that lives in Production.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "How many servers sit in the Development environment?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Return hostname and environment for every server, ordered by hostname.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Servers",
+        "Health_Checks",
+        "Incidents",
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Servers"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Which Staging hostname exists in the inventory?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Count health checks grouped by status.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Health_Checks"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "What is the mean healthy response time across all environments?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks"
+      ],
+      "gold_tables": [
+        "Health_Checks"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "List hostnames that recorded at least one Failed health check.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": [
+        "Servers"
+      ],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "For each environment, how many Healthy checks exist?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Which hostnames have never appeared in the Incidents table?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Incidents"
+      ],
+      "missing_tables": [
+        "Servers"
+      ],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Which hostnames currently have zero Open incidents?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Incidents"
+      ],
+      "missing_tables": [
+        "Servers"
+      ],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": false,
+        "sqlite:///data/eval_variants/alt_a.db": false,
+        "sqlite:///data/eval_variants/alt_b.db": false
+      },
+      "multi_db_execution_match": false
+    },
+    {
+      "question": "Return incident_id and severity for every Open incident.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Incidents"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "How many Open incidents exist for each severity?",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "Unknown column 'Servers.severity'."
+      ],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Incidents"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": false,
+        "sqlite:///data/eval_variants/alt_a.db": false,
+        "sqlite:///data/eval_variants/alt_b.db": false
+      },
+      "multi_db_execution_match": false
+    },
+    {
+      "question": "Show incident_id, hostname, and severity for High Open incidents.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "For each Medium incident, return incident_id and its server environment.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers",
+        "Health_Checks",
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Select only incident_id and severity for Resolved incidents.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents"
+      ],
+      "gold_tables": [
+        "Incidents"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "How many Failed health checks happened this month overall?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks"
+      ],
+      "gold_tables": [
+        "Health_Checks"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Which hostnames had Failed checks this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": [
+        "Servers"
+      ],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "For each Production hostname, count Failed checks this month.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Keep every hostname and count its Failed checks this month, using zero when none exist.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Which hostnames recorded memory_percent greater than 60 this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": [
+        "Servers"
+      ],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "What is the maximum CPU percent seen this month on each Production hostname?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "What is the average CPU percent grouped by environment?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": true,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    },
+    {
+      "question": "Return the single hostname with the highest recorded CPU percent.",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": [],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": false,
+        "sqlite:///data/eval_variants/alt_a.db": false,
+        "sqlite:///data/eval_variants/alt_b.db": false
+      },
+      "multi_db_execution_match": false
+    },
+    {
+      "question": "Which hostnames had both a Failed check this month and an Open incident opened this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": true,
+      "execution_success": true,
+      "retrieval_covered": false,
+      "errors": [],
+      "retrieved_tables": [
+        "Incidents",
+        "Health_Checks"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks",
+        "Incidents"
+      ],
+      "missing_tables": [
+        "Servers"
+      ],
+      "execution_match_by_db": {
+        "sqlite:///data/eval_variants/default.db": true,
+        "sqlite:///data/eval_variants/alt_a.db": true,
+        "sqlite:///data/eval_variants/alt_b.db": true
+      },
+      "multi_db_execution_match": true
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "examples": 4,
+  "syntax_validity": 1.0,
+  "schema_correctness": 0.75,
+  "exact_match_accuracy": 0.0,
+  "execution_accuracy": 0.0,
+  "execution_success_rate": 0.25,
+  "retrieval_accuracy": 1.0,
+  "executed_examples": 4,
+  "retrieval_examples": 4,
+  "mean_inference_latency_ms": 86324.45,
+  "examples_detail": [
+    {
+      "question": "Which servers have at least one open incident?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Incidents",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Incidents"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "What is the slowest healthy check in each environment?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "A value is required for bind parameter 'start_date' (Background on this error at: https://sqlalche.me/e/21/cd3x)"
+      ],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "How many failed health checks did each production server have this month?",
+      "syntax_valid": true,
+      "schema_correct": true,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": true,
+      "retrieval_covered": true,
+      "errors": [],
+      "retrieved_tables": [
+        "Health_Checks",
+        "Servers",
+        "Incidents",
+        "Resource_Metrics"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Health_Checks"
+      ],
+      "missing_tables": []
+    },
+    {
+      "question": "Which servers had memory percent above 50 this month?",
+      "syntax_valid": true,
+      "schema_correct": false,
+      "exact_match": false,
+      "execution_match": false,
+      "execution_success": false,
+      "retrieval_covered": true,
+      "errors": [
+        "Unknown table alias 'r'."
+      ],
+      "retrieved_tables": [
+        "Resource_Metrics",
+        "Servers"
+      ],
+      "gold_tables": [
+        "Servers",
+        "Resource_Metrics"
+      ],
+      "missing_tables": []
+    }
+  ]
+}
