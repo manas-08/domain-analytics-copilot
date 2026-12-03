@@ -100,6 +100,17 @@ uvicorn analytics_copilot.api.app:app --reload
 
 The default in `.env.example` is `Qwen/Qwen2.5-Coder-1.5B-Instruct` with `ADAPTER_PATH=adapters/qwen2.5-coder-1.5b-lora-contrast-v2`. The first call loads the weights. On a 16 GB CPU machine, set `MODEL_OFFLOAD_DIR` and `MODEL_CPU_MEMORY_LIMIT` as in `.env.example`.
 
+## Live smoke (model loaded)
+
+With `.env` pointing at contrast-v2 and `LOAD_MODEL=true`:
+
+```powershell
+python evaluation/smoke_live_query.py
+```
+
+This loads the adapter once, answers one monitoring question through the full
+pipeline (retrieval, few-shot, rules, intent, execution), and prints JSON.
+
 ## Thin demo UI
 
 With the API already running:
