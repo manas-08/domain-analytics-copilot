@@ -6,7 +6,7 @@ The first database is SQLite and contains servers, health checks, incidents, and
 
 ## Measured limits
 
-The served adapter is `adapters/qwen2.5-coder-1.5b-lora-contrast-v2` on `Qwen/Qwen2.5-Coder-1.5B-Instruct`. Full history is in `docs/evaluation.md`.
+The served adapter is `adapters/qwen2.5-coder-1.5b-lora-contrast-v2` on `Qwen/Qwen2.5-Coder-1.5B-Instruct` (also on Hugging Face: [`20Manas/qwen2.5-coder-1.5b-lora-contrast-v2`](https://huggingface.co/20Manas/qwen2.5-coder-1.5b-lora-contrast-v2)). Full history is in `docs/evaluation.md`.
 
 | Held-out set | Exact match | Execution accuracy |
 | --- | --- | --- |

@@ -14,7 +14,9 @@ Service_Alerts, Disk_Metrics) exists for specialization checks without leaving
 monitoring. Do not chase cross-schema SOTA unless hardware and a dedicated
 general text-to-SQL dataset are available.
 
-GitHub should stay **private** until an intentional public release.
+GitHub should stay **private** until an intentional public code release.
+Public Hugging Face adapter:
+[`20Manas/qwen2.5-coder-1.5b-lora-contrast-v2`](https://huggingface.co/20Manas/qwen2.5-coder-1.5b-lora-contrast-v2).
 
 ## What to claim
 

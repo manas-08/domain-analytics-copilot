@@ -15,6 +15,7 @@ data/cross_schema/spider_dbs/
 data/cross_schema/spider_subset.jsonl
 data/processed/
 adapters/
+release/
 outputs/
 .idea/
 .vscode/

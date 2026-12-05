@@ -7,7 +7,8 @@ Ambition: domain-first monitoring schema (see `docs/project-summary.md`).
 
 Base model `Qwen/Qwen2.5-Coder-1.5B-Instruct` is **Apache-2.0**. A LoRA
 derivative may be redistributed under compatible terms with attribution.
-Keep the GitHub repository **private** until an intentional public release.
+Keep the GitHub repository **private** until an intentional public code release.
+The Hugging Face adapter may be **public**.
 
 Model card draft: `docs/model-card-contrast-v2.md`.
 Rule attribution: `docs/rule-attribution.md`.
@@ -41,6 +42,19 @@ Rule attribution: `docs/rule-attribution.md`.
 - Link to this repository (pipeline, rules, eval)
 - Model card with metrics table and limitations
 - License file compatible with the base model
+
+## Upload command (public HF, contrast-v2 only)
+
+Staging folder (no checkpoints): `release/hf-contrast-v2/`
+
+```powershell
+hf auth login
+hf upload 20Manas/qwen2.5-coder-1.5b-lora-contrast-v2 release/hf-contrast-v2 `
+  --type model `
+  --commit-message "Publish contrast-v2 LoRA + honest domain model card"
+```
+
+Omit `--private` so the model is public. Do not upload contrast-v3 or 0.5B adapters.
 
 ## Optional follow-ups (not blockers)
 

@@ -18,8 +18,8 @@ warehouse SQL model.
 - Base model license: **Apache License 2.0** (Alibaba Cloud / Qwen).
 - This LoRA is a derivative of that base. Redistribution must keep Apache-2.0
   notices and attribute the base model.
-- Do not upload publicly until the companion GitHub repo is intentionally
-  made public; keep artifacts private until then.
+- Hugging Face adapter may be published publicly (Apache-2.0 derivative).
+  The companion GitHub repo can remain private until an intentional code release.
 
 ## Intended use
 
