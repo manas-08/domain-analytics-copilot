@@ -7,8 +7,7 @@ Ambition: domain-first monitoring schema (see `docs/project-summary.md`).
 
 Base model `Qwen/Qwen2.5-Coder-1.5B-Instruct` is **Apache-2.0**. A LoRA
 derivative may be redistributed under compatible terms with attribution.
-Keep the GitHub repository **private** until an intentional public code release.
-The Hugging Face adapter may be **public**.
+GitHub code repo and Hugging Face adapter are both **public**.
 
 Model card draft: `docs/model-card-contrast-v2.md`.
 Rule attribution: `docs/rule-attribution.md`.

@@ -14,7 +14,8 @@ Service_Alerts, Disk_Metrics) exists for specialization checks without leaving
 monitoring. Do not chase cross-schema SOTA unless hardware and a dedicated
 general text-to-SQL dataset are available.
 
-GitHub should stay **private** until an intentional public code release.
+GitHub is **public**:
+[`manas-08/domain-analytics-copilot`](https://github.com/manas-08/domain-analytics-copilot).
 Public Hugging Face adapter:
 [`20Manas/qwen2.5-coder-1.5b-lora-contrast-v2`](https://huggingface.co/20Manas/qwen2.5-coder-1.5b-lora-contrast-v2).
 

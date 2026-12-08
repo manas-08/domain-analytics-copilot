@@ -18,8 +18,8 @@ warehouse SQL model.
 - Base model license: **Apache License 2.0** (Alibaba Cloud / Qwen).
 - This LoRA is a derivative of that base. Redistribution must keep Apache-2.0
   notices and attribute the base model.
-- Hugging Face adapter may be published publicly (Apache-2.0 derivative).
-  The companion GitHub repo can remain private until an intentional code release.
+- Hugging Face adapter is public (Apache-2.0 derivative).
+  Companion code: [`manas-08/domain-analytics-copilot`](https://github.com/manas-08/domain-analytics-copilot).
 
 ## Intended use
 
